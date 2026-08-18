@@ -1,16 +1,112 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-	<link rel="stylesheet" href="styles.css">
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Verification</title>
 
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f4f4f4;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    #verification_heading {
+      margin-bottom: 10px;
+    }
+
+    #verification_subtext {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .code-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .code {
+      width: 50px;
+      height: 60px;
+      text-align: center;
+      font-size: 24px;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .code:focus {
+      border-color: #3498db;
+    }
+  </style>
+</head>
 <body>
-	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
-</script>
+
+  <div class="container">
+    <h1 id="verification_heading">Verify Your Account</h1>
+
+    <p id="verification_subtext">
+      We emailed you the six digit code to enter below to verify your account.
+    </p>
+
+    <div class="code-container">
+      <input type="text" maxlength="1" class="code">
+      <input type="text" maxlength="1" class="code">
+      <input type="text" maxlength="1" class="code">
+      <input type="text" maxlength="1" class="code">
+      <input type="text" maxlength="1" class="code">
+      <input type="text" maxlength="1" class="code">
+    </div>
+  </div>
+
+  <script>
+    const codes = document.querySelectorAll(".code");
+
+    codes[0].focus();
+
+    codes.forEach((code, index) => {
+
+      code.addEventListener("input", (e) => {
+        code.value = code.value.replace(/[^0-9]/g, "");
+
+        if (code.value && index < codes.length - 1) {
+          codes[index + 1].focus();
+        }
+      });
+
+      code.addEventListener("keydown", (e) => {
+
+        if (e.key === "Backspace") {
+
+          if (code.value === "" && index > 0) {
+            codes[index - 1].value = "";
+            codes[index - 1].focus();
+            e.preventDefault();
+          }
+        }
+      });
+
+    });
+  </script>
 
 </body>
-
 </html>
